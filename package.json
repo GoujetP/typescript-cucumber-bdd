@@ -1,25 +1,26 @@
 {
-	"name": "typescript-cucumber-bdd",
-	"main": "src/index.ts",
-	"devDependencies": {
-		"@cucumber/cucumber": "^10.8.0",
-		"@types/node": "^20.14.9",
-		"@vitest/coverage-v8": "^1.6.1",
-		"ts-node": "^10.9.2",
-		"typedoc": "^0.25.13",
-		"vitest": "^1.6.1"
-	},
-	"peerDependencies": {
-	},
-	"scripts": {
-		"build": "tsc",
-		"test": "vitest",
-		"test:bdd": "cucumber-js",
-		"start": "bun run src/index.ts",
-		"start-server": "bun run src/proxy/index.ts",
-		"docs": "typedoc --out docs src",
-		"test:coverage": "vitest run --coverage",
-		"test:report": "cucumber-js --format json:cucumber-report.json"
-	},
-	"type": "module"
+  "name": "typescript-cucumber-bdd",
+  "main": "src/index.ts",
+  "devDependencies": {
+    "@cucumber/cucumber": "^10.8.0",
+    "@types/node": "^20.14.9",
+    "@vitest/coverage-v8": "^1.6.1",
+    "dotenv": "^8.2.0",
+    "node-fetch": "^3.3.2",
+    "ts-node": "^10.9.2",
+    "typedoc": "^0.25.13",
+    "vitest": "^1.6.1"
+  },
+  "peerDependencies": {},
+  "scripts": {
+    "build": "node init && tsc",
+    "test": "vitest",
+    "test:bdd": "cucumber-js",
+    "start": "node init && bun run src/index.ts",
+    "start-server": "node init && bun run src/proxy/index.ts",
+    "docs": "typedoc --out docs src",
+    "test:coverage": "vitest run --coverage",
+    "test:report": "cucumber-js --format json:cucumber-report.json"
+  },
+  "type": "module"
 }
